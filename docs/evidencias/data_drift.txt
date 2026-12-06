@@ -1,0 +1,22 @@
+
+=== normal: VERDE (umbral p < 0.00125) ===
+        variable prueba  estadistico  p_value  drift
+      party_size     KS       0.0152   0.9746  False
+           month     KS       0.0255   0.5335  False
+         channel   chi2       0.4115   0.8140  False
+customer_segment   chi2       1.3580   0.5071  False
+     day_of_week   chi2       3.0724   0.7997  False
+        is_local   chi2       2.9507   0.0858  False
+      is_weekend   chi2       0.1072   0.7434  False
+      is_holiday   chi2       0.5643   0.4525  False
+
+=== data_drift: ROJO (umbral p < 0.00125) ===
+        variable prueba  estadistico  p_value  drift
+      party_size     KS       0.5998   0.0000   True
+           month     KS       0.4014   0.0000   True
+         channel   chi2    3036.2923   0.0000   True
+customer_segment   chi2       1.3580   0.5071  False
+     day_of_week   chi2       3.0724   0.7997  False
+        is_local   chi2       2.9507   0.0858  False
+      is_weekend   chi2       0.1072   0.7434  False
+      is_holiday   chi2       0.5643   0.4525  False
