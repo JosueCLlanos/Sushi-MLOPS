@@ -25,9 +25,9 @@ Split temporal: entrenamiento 2015-2022, prueba 2023-2024.
 ## 4. Modelo desplegado
 - Modelo registrado: `sushi-revenue`
 - Versiones registradas: [6]
-- Versión desplegada (alias `production`): **v[N]**
-- Run de origen: `[run_id completo]` (nombre del run: [rf-200 / gbr-300 ...])
-- Métricas del run: MAE = [..], R² = [..]
+- Versión desplegada (alias `production`): **v[1]**
+- Run de origen: `fc7b7576e54648dc9e6d74ee3bcb0aa3` (nombre del run: rf-50)
+- Métricas del run: MAE = 29.336, R² = 0.632
 - Motivo de la elección: menor MAE de los 6 runs en la vista de comparación de MLflow.
 
 ## 5. Decisiones de arquitectura
