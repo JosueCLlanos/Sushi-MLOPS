@@ -22,9 +22,14 @@ if st.button("Predecir"):
             "customer_segment": segment, "day_of_week": day,
             "is_local": is_local, "is_weekend": is_weekend, "is_holiday": is_holiday,
         })
-        r.raise_for_status()
-        d = r.json()
-        st.metric("Ingresos predicho (USD)", d["revenue_predicho"])
-        st.caption(f"Pod: {d['pod']} · modelo v{d['model_version']} · run {d['run_id'][:8]}")
+        if r.status_code == 422:
+            st.error("Datos inválidos:")
+            for d in r.json()["detalles"]:
+                st.write(f"- **{d['campo']}**: {d['mensaje']} (recibido: {d['valor_recibido']})")
+        else:
+            r.raise_for_status()
+            d = r.json()
+            st.metric("Revenue predicho (USD)", d["revenue_predicho"])
+            st.caption(f"Pod: {d['pod']} · modelo v{d['model_version']} · run {d['run_id'][:8]}")
     except requests.RequestException as e:
         st.error(f"No se pudo consultar la API en Kubernetes: {e}")

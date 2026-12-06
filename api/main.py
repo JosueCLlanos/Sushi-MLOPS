@@ -10,6 +10,9 @@ from fastapi import FastAPI
 from mlflow.tracking import MlflowClient
 from pydantic import BaseModel, Field
 
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
+
 TRACKING_URI = os.getenv("MLFLOW_TRACKING_URI", "http://localhost:5000")
 NOMBRE_MODELO = os.getenv("MODEL_NAME", "sushi-revenue")
 ALIAS = os.getenv("MODEL_ALIAS", "production")
@@ -39,6 +42,38 @@ class Pedido(BaseModel):
     is_local: bool
     is_weekend: bool
     is_holiday: bool
+
+def _mensaje(e):
+    """Traduce un error de validación de Pydantic a un mensaje claro en español."""
+    tipo, ctx = e["type"], e.get("ctx", {})
+    if tipo == "missing":
+        return "es obligatorio y no fue enviado"
+    if tipo == "greater_than_equal":
+        return f"debe ser mayor o igual a {ctx['ge']}"
+    if tipo == "less_than_equal":
+        return f"debe ser menor o igual a {ctx['le']}"
+    if tipo == "literal_error":
+        return f"valor no permitido; opciones válidas: {ctx['expected'].replace(' or ', ' o ')}"
+    if tipo in ("int_parsing", "int_type", "int_from_float"):
+        return "debe ser un número entero"
+    if tipo in ("bool_parsing", "bool_type"):
+        return "debe ser true o false"
+    if tipo == "json_invalid":
+        return "el cuerpo de la petición no es un JSON válido"
+    return e["msg"]
+
+
+@app.exception_handler(RequestValidationError)
+async def error_validacion(request, exc):
+    detalles = []
+    for e in exc.errors():
+        valor = e.get("input")
+        detalles.append({
+            "campo": "cuerpo" if e["type"] == "json_invalid" else ".".join(str(x) for x in e["loc"] if x != "body") or "cuerpo",
+            "mensaje": _mensaje(e),
+            "valor_recibido": valor if isinstance(valor, (str, int, float, bool, type(None))) else None,
+        })
+    return JSONResponse(status_code=422, content={"error": "Datos de entrada inválidos", "detalles": detalles})
 
 
 @app.get("/health")
