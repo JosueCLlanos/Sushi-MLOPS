@@ -1,7 +1,27 @@
+# Entornos virtuales
 .venv/
+venv/
+
+# Python
 __pycache__/
 *.pyc
+*.pyo
+
+# MLflow
 mlruns/
 mlartifacts/
 mlflow.db
+
+# Testing
 .pytest_cache/
+
+# Variables de entorno
+.env
+.env.*
+
+# Logs
+*.log
+
+# Sistema operativo
+.DS_Store
+Thumbs.db

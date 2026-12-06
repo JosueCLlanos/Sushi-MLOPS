@@ -1,0 +1,11 @@
+{
+    "party_size": 2,
+     "month": 6, 
+     "channel": "dine_in", 
+     "customer_segment": "regular", 
+     "day_of_week": "Friday", 
+     "is_local": true, 
+     "is_weekend": false, 
+     "is_holiday": false
+    
+}

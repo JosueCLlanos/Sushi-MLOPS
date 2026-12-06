@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: sushi-api
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: sushi-api
+  template:
+    metadata:
+      labels:
+        app: sushi-api
+    spec:
+      containers:
+        - name: api
+          image: sushi-api:1.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8000
+          env:
+            - name: MLFLOW_TRACKING_URI
+              value: "http://host.docker.internal:5000"
+            - name: MODEL_NAME
+              value: "sushi-revenue"
+            - name: MODEL_ALIAS
+              value: "production"
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 10
+            periodSeconds: 5
