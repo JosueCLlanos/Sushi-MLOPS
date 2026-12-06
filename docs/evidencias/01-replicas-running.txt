@@ -1,0 +1,4 @@
+NAME                         READY   STATUS    RESTARTS   AGE    IP          NODE             NOMINATED NODE   READINESS GATES
+sushi-api-5859d94465-g996k   1/1     Running   0          139m   10.1.0.25   docker-desktop   <none>           <none>
+sushi-api-5859d94465-q45dp   1/1     Running   0          133m   10.1.0.28   docker-desktop   <none>           <none>
+sushi-api-5859d94465-xn8bb   1/1     Running   0          139m   10.1.0.27   docker-desktop   <none>           <none>

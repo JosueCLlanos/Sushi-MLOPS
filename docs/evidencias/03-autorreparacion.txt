@@ -1,0 +1,12 @@
+NAME                         READY   STATUS    RESTARTS   AGE
+sushi-api-5859d94465-g996k   1/1     Running   0          139m
+sushi-api-5859d94465-q45dp   1/1     Running   0          134m
+sushi-api-5859d94465-xn8bb   1/1     Running   0          139m
+NAME                         READY   STATUS    RESTARTS   AGE
+sushi-api-5859d94465-g996k   1/1     Running   0          139m
+sushi-api-5859d94465-q45dp   1/1     Running   0          134m
+sushi-api-5859d94465-xn8bb   1/1     Running   0          139m
+NAME                         READY   STATUS    RESTARTS   AGE
+sushi-api-5859d94465-g996k   1/1     Running   0          139m
+sushi-api-5859d94465-q45dp   1/1     Running   0          134m
+sushi-api-5859d94465-xn8bb   1/1     Running   0          139m

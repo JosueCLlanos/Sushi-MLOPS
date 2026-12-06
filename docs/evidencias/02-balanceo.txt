@@ -1,0 +1,10 @@
+{"revenue_predicho":76.32,"pod":"sushi-api-5859d94465-q45dp","model_version":"1","run_id":"fc7b7576e54648dc9e6d74ee3bcb0aa3"}
+{"revenue_predicho":76.32,"pod":"sushi-api-5859d94465-xn8bb","model_version":"1","run_id":"fc7b7576e54648dc9e6d74ee3bcb0aa3"}
+{"revenue_predicho":76.32,"pod":"sushi-api-5859d94465-g996k","model_version":"1","run_id":"fc7b7576e54648dc9e6d74ee3bcb0aa3"}
+{"revenue_predicho":76.32,"pod":"sushi-api-5859d94465-g996k","model_version":"1","run_id":"fc7b7576e54648dc9e6d74ee3bcb0aa3"}
+{"revenue_predicho":76.32,"pod":"sushi-api-5859d94465-g996k","model_version":"1","run_id":"fc7b7576e54648dc9e6d74ee3bcb0aa3"}
+{"revenue_predicho":76.32,"pod":"sushi-api-5859d94465-xn8bb","model_version":"1","run_id":"fc7b7576e54648dc9e6d74ee3bcb0aa3"}
+{"revenue_predicho":76.32,"pod":"sushi-api-5859d94465-q45dp","model_version":"1","run_id":"fc7b7576e54648dc9e6d74ee3bcb0aa3"}
+{"revenue_predicho":76.32,"pod":"sushi-api-5859d94465-xn8bb","model_version":"1","run_id":"fc7b7576e54648dc9e6d74ee3bcb0aa3"}
+{"revenue_predicho":76.32,"pod":"sushi-api-5859d94465-q45dp","model_version":"1","run_id":"fc7b7576e54648dc9e6d74ee3bcb0aa3"}
+{"revenue_predicho":76.32,"pod":"sushi-api-5859d94465-g996k","model_version":"1","run_id":"fc7b7576e54648dc9e6d74ee3bcb0aa3"}
