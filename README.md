@@ -1,9 +1,9 @@
 # Sushi MLOps
 
-Modelo de regresión que predice el `revenue` de un pedido de un restaurante de sushi, llevado desde
+Modelo de regresión que predice el `ingresos` de un pedido de un restaurante de sushi, llevado desde
 el entrenamiento hasta un despliegue en Kubernetes con réplicas y monitoreo de drift.
 
-**Stack:** MLflow (experimentos y Model Registry) · FastAPI · Docker · Kubernetes (Docker Desktop) · Streamlit
+**Stack:** MLflow (experimentos y Model Registry) · FastAPI · Docker · Kubernetes (Dgiocker Desktop) · Streamlit
 
 ## Arquitectura
 
